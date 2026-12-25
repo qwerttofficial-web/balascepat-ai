@@ -1,29 +1,44 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BalasCepat AI</title><meta name="description" content="AI auto-reply WhatsApp dan Instagram untuk UMKM.">
-<style>
-:root{--bg:#eef5f3;--fg:#10302c;--card:#fff;--a:#0f766e;--me:#cdeedc}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1917;--fg:#e4f1ee;--card:#152724;--a:#14857b;--me:#1d4a38}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:24px 16px}
-h1{font-size:2rem;line-height:1.15}h2{margin-top:36px;font-size:1.3rem}
-#chat{background:var(--card);border-radius:16px;padding:12px;height:260px;overflow:auto}
-#chat p{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--bg);width:fit-content;max-width:85%}
-#chat p.me{margin-left:auto;background:var(--me)}
-button,.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;text-decoration:none;display:inline-block;margin:8px 6px 0 0}
-</style></head><body><main>
-<h1>Chat pelanggan tetap dibalas saat Anda sibuk</h1>
-<p>Balasan otomatis WhatsApp dan Instagram untuk UMKM.</p>
-<div id="chat" aria-live="polite"><p>Halo! Silakan pilih pertanyaan di bawah. (Ini simulasi.)</p></div>
-<div id="tanya"></div>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-0boCEHP/nd/fUm6rvThZ5Yuw2YRE6zE6pGXeF7v5j68='; script-src 'sha256-acLKWIlhLkn9jdI8m1shfLd3pkLf/UF6D5wUqFNOpbk='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BalasCepat AI</title><style>:root{--bg:#f3faff;--fg:#0c2740;--mut:#3f5a73;--card:#fff;--line:#c5e2f7;--a:#0b63a8;--hero:#bfe3fb;--sun:#0b63a8;--me:#d6edfd}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0a1622;--fg:#eaf5ff;--mut:#a9c3da;--card:#112436;--line:#27435c;--a:#5fb2ee;--hero:#12344f;--me:#1b4566}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:0 18px 40px}
+a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d97706;outline-offset:3px}
+main>strong,main>p:first-child{display:block;padding-top:16px}
+h1{font-size:2.2rem;line-height:1.15;letter-spacing:-.02em;margin:16px 0 12px}h2{font-size:1.4rem;line-height:1.3;margin:40px 0 12px}
+.hero{background:var(--hero);color:var(--fg);margin:14px -18px 0;padding:14px 18px 22px;border-radius:0 0 28px 28px}
+
+.phone{background:var(--card);color:var(--fg);border-radius:22px;padding:14px;margin-top:18px}
+#chat{height:250px;overflow:auto}
+#chat p{width:fit-content;max-width:85%;margin:8px 0;padding:8px 13px;border-radius:4px 16px 16px 16px;background:var(--bg);border:1px solid var(--line)}
+#chat p.me{margin-left:auto;border-radius:16px 4px 16px 16px;background:var(--me)}
+button{font:inherit;color:inherit;background:none;border:2px solid var(--a);border-radius:24px;min-height:46px;padding:8px 14px;margin:6px 4px 0 0}
+.cta{display:block;text-align:center;background:#0b63a8;color:#fff;border-radius:16px;padding:16px;text-decoration:none;font-weight:700;margin-top:18px}
+ul.untuk{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+ul.untuk li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:600}
+li{margin:8px 0}details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}summary{font-weight:600}
+footer{margin-top:40px}</style></head>
+<body><main>
+<div class="hero"><strong>BalasCepat AI</strong>
+<h1>Pelanggan bertanya, usaha Anda tetap menjawab</h1>
+<p class="mut">Asisten AI untuk membalas chat WhatsApp dan Instagram UMKM. Masih tahap uji coba.</p>
+<div class="phone"><div id="chat" aria-live="polite"><p>Halo, Kak! Mau tanya apa? (Ini simulasi.)</p></div><div id="tanya"></div></div>
+</div>
+<!-- GANTI 628XXXXXXXXXX dengan nomor WA usaha -->
+<a class="cta" href="https://wa.me/6282132289507?text=Halo%2C%20saya%20mau%20uji%20coba%20BalasCepat%20AI" target="_blank" rel="noopener noreferrer">Daftar uji coba gratis</a>
+<h2>Untuk usaha apa saja?</h2><ul class="untuk"><li>Warung dan kuliner</li><li>Toko online</li><li>Salon dan jasa</li><li>Laundry dan bengkel</li></ul>
 <h2>Cara kerja</h2>
-<ol><li>Anda kirim daftar produk, harga, dan jam buka.</li><li>AI menjawab pertanyaan pelanggan.</li><li>Kalau AI tidak tahu, pelanggan diarahkan ke Anda.</li></ol>
-<h2>Mau coba?</h2>
-<a class="btn" id="wa" href="#">Hubungi via WhatsApp</a>
-<p><a href="privasi.html">Kebijakan privasi</a></p>
-</main><script>
-const NOMOR="628XXXXXXXXXX"; // ganti dengan nomor WA Anda
-const qa={"Berapa harganya?":"Harga tergantung produk. Mau saya kirim daftarnya?","Buka jam berapa?":"Contoh: kami buka setiap hari jam 08.00–20.00.","Bisa kirim ke luar kota?":"Contoh: bisa, lewat ekspedisi. Kirim ke kota mana?"};
+<ol><li>Anda kirim info produk, harga, dan jam buka.</li><li>AI menjawab berdasarkan info itu.</li><li>Kalau tidak tahu, AI menyampaikan bahwa pertanyaan akan diteruskan ke pemilik.</li></ol>
+<h2>Pertanyaan umum</h2>
+<details><summary>Apakah sudah bisa dipakai penuh?</summary><p>Belum. Layanan masih diuji coba.</p></details>
+<details><summary>Apakah jawaban AI selalu benar?</summary><p>Tidak selalu. Pemilik usaha tetap perlu memantau percakapan.</p></details>
+<details><summary>Apakah saya perlu memberi kata sandi?</summary><p>Jangan pernah mengirim kata sandi, OTP, atau data kartu lewat chat.</p></details>
+<footer><a href="privasi.html">Kebijakan privasi</a></footer>
+</main><script>const qa={"Berapa harganya?":"Uji coba gratis, Kak. Harga paket berbayar belum ditetapkan.","Bisa untuk toko saya?":"Bisa dicoba, Kak. Usahanya jual apa?","Bagaimana mulainya?":"Kirim nama usaha, jenis produk, dan kebutuhan Kakak lewat WhatsApp."};
+const chat=document.getElementById("chat"),box=document.getElementById("tanya");
 function add(t,c){const p=document.createElement("p");p.textContent=t;p.className=c;chat.append(p);chat.scrollTop=chat.scrollHeight}
-for(const q in qa){const b=document.createElement("button");b.textContent=q;b.onclick=()=>{add(q,"me");setTimeout(()=>add(qa[q],""),500)};tanya.append(b)}
-wa.href="https://wa.me/"+NOMOR+"?text="+encodeURIComponent("Halo, saya mau coba BalasCepat AI");
-</script></body></html>
+for(const q in qa){const b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=()=>{add(q,"me");setTimeout(()=>add(qa[q],""),400)};box.append(b)}</script></body></html>
