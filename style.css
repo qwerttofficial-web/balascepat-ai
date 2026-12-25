@@ -1,0 +1,13 @@
+@keyframes naik{from{opacity:0;transform:translateY(14px)}}
+@keyframes apung{50%{transform:translateY(-8px)}}
+h1,.lead,header .cta{animation:naik .7s both}
+.lead{animation-delay:.15s}
+header .cta{animation-delay:.3s}
+.phone{animation:apung 5s ease-in-out infinite}
+#chat p{animation:naik .35s both}
+button,.cta,.card{transition:transform .2s}
+button:active,.cta:active,.card:active{transform:scale(.97)}
+.card:nth-of-type(2){background:#fff6dc}
+.card:nth-of-type(3){background:#e8f9ee}
+.dark{background:linear-gradient(140deg,#0a2440,#0869c9)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
